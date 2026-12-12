@@ -1,53 +1,28 @@
-╔══════════════════════════════════════════════╗
+# ROMDECK
 
-║  R O M D E C K                               ║
+**A no-server retro game console in your browser. Drag a ROM in, power on, play.**
 
-║  a no-server retro console in your browser   ║
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) · [Live demo](https://YOUR_USERNAME.github.io/romdeck/)
 
-╚══════════════════════════════════════════════╝
+Every other browser emulator site wants something: ad farms want your ROM *and* your data, libraries want an account. ROMDECK wants nothing. The file goes disk → memory, no upload, no account, no tracking — a static site with no backend at all.
 
-**drag a rom in · power on · play**
+## Features
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-**[▶ Live demo](https://jaytruex.github.io/romdeck/)**
-
-<!-- record the GIF per spec below, then uncomment: -->
-<!-- ![romdeck in action](docs/demo.gif) -->
-
-## Why
-Every browser emulator site wants something: the ad farms want your ROM and
-your data; the libraries want an account. ROMDECK wants nothing. It's a
-cartridge slot — your file goes disk → memory, **no upload ever happens**
-because there is no backend to receive one. No account, no tracking, static
-site. A browser tab pretending to be hardware.
+- Drag-and-drop cartridge slot — file type auto-selects the emulator core
+- NES · SNES · Game Boy / Color · GBA · Genesis · N64
+- CRT boot sequence: tube flash, POST screen, synthesized power sounds (no audio assets)
+- CRT shader on the game output by default
+- Save states, key rebinding, and gamepad support built in
+- Keyboard legend adapts to whichever console you insert
 
 ## How it works
-- **cores stream in as WebAssembly** — the right Libretro core loads from CDN
-  at power-on ([EmulatorJS](https://emulatorjs.org)), CRT shader applied by default
-- **ROMs never leave the machine** — file is read into a `blob:` URL and
-  handed to the emulator in memory
-- **static by design** — no backend, no accounts, no telemetry
-- **saves are yours** — in-browser local storage, exportable via the player UI
 
-**Carts:** NES · SNES · Game Boy / Color · GBA · Genesis · N64
-
-## Engineering notes
-- the EmulatorJS loader resolves sibling files relative to the page unless
-  `EJS_pathtodata` is set — without it every resource 404s against your host
-- an injected player measured its canvas while its container was
-  `display:none`, producing a silently zero-size screen: fixed by keeping
-  the stage laid out at all times and layering chrome *above* it instead of
-  toggling it
-- all hardware sounds (cartridge clack, spin-up hum, power chime) are
-  synthesized live with Web Audio — no audio assets in the repo
-
-## Roadmap
-- [x] cartridge slot, core detection, CRT power-on, shader, synth SFX
-- [ ] **Shelf** — curated homebrew catalog (dev-owned games, PR submissions)
-- [ ] **Skins** — JSON-driven theming of shell + emulator (community moddable)
-- [ ] **PWA** — installable, offline once cores are cached
+- The matching Libretro core loads as WebAssembly from [EmulatorJS](https://emulatorjs.org) when a cart is inserted
+- Your ROM is read into a `blob:` URL and handed to the emulator in memory — this site physically cannot upload it
+- GitHub Actions builds on every push (strict TypeScript + Vite) and publishes to GitHub Pages
 
 ## Run locally
+
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      → http://localhost:5173
