@@ -6,7 +6,7 @@
 **drag a rom in · power on · play**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-**[▶ Live demo](https://YOUR_USERNAME.github.io/romdeck/)**
+**[▶ Live demo](https://jaytruex.github.io/romdeck/)**
 
 <!-- record the GIF per spec below, then uncomment: -->
 <!-- ![romdeck in action](docs/demo.gif) -->
