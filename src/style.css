@@ -1,0 +1,58 @@
+html, body { height: 100%; background: #000; color: #39ff14;
+  font-family: "Courier New", monospace; margin: 0; overflow: hidden; }
+
+/* cartridge slot (idle screen) */
+#slot { position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  cursor: pointer; text-align: center; z-index: 40; }
+#slot .logo { font-size: 11vmin; letter-spacing: .28em; margin: 0;
+  text-shadow: 0 0 22px #39ff14; animation: pulse 2.4s ease-in-out infinite; }
+#slot .tag  { margin: 0; opacity: .8; font-size: 3vmin; }
+#slot .hint { margin: 0; opacity: .45; font-size: 1.9vmin; }
+@keyframes pulse { 50% { opacity: .7; } }
+
+/* TV tube ignition — a bright line snapping open */
+#flash { position: fixed; inset: 0; display: none; z-index: 48;
+  pointer-events: none; transform-origin: center; opacity: 0;
+  background: radial-gradient(ellipse at center,
+    #f2fff2 0%, #dcffdc 55%, #000 60%); }
+#flash.ignite { animation: ignite .45s steps(1); }
+@keyframes ignite {
+  0%   { opacity: 1; transform: scaleY(.012); }
+  55%  { opacity: .95; transform: scaleY(.03); }
+  100% { opacity: 0;  transform: scaleY(1); }
+}
+
+/* BIOS POST screen */
+#bios { position: fixed; inset: 0; display: none; flex-direction: column;
+  justify-content: center; padding-left: 16vw; z-index: 46; }
+#bios .biosLine { font-size: 3.4vmin; margin: .5vmin 0; opacity: .85;
+  text-shadow: 0 0 10px #39ff14; white-space: pre; }
+#bios .biosLine.typing::after { content: "▊"; opacity: .55;
+  animation: blink .9s steps(1) infinite; }
+#bios .biosHint { position: fixed; bottom: 6vh; right: 4vw; font-size: 2vmin;
+  opacity: .35; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* the emulator box is ALWAYS laid out — never display:none */
+#game { position: fixed; inset: 0; z-index: 10; }
+#game canvas { width: 100% !important; height: 100% !important; }
+
+/* CRT overlays stay on while playing */
+#scan { position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(0deg, transparent 0 2px,
+    rgba(0,0,0,.32) 2px 4px); }
+#vignette { position: fixed; inset: 0; pointer-events: none; z-index: 51;
+  background: radial-gradient(ellipse at center, transparent 55%,
+    rgba(0,0,0,.5) 100%); }
+
+/* eject button */
+#eject { position: fixed; right: 12px; top: 12px; z-index: 60; display: none;
+  background: none; border: 1px solid #39ff14; color: #39ff14;
+  font: inherit; font-size: 14px; padding: 6px 14px; cursor: pointer; }
+#eject:hover { background: #39ff14; color: #000; }
+
+/* unknown-cart toast */
+#toast { position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%);
+  background: #111; border: 1px solid #ff4444; color: #ff4444;
+  padding: 10px 18px; font-size: 16px; display: none; z-index: 70; }
