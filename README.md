@@ -1,6 +1,6 @@
 ╔══════════════════════════════════════════════╗
-║  R O M D E C K                                ║
-║  a no-server retro console in your browser    ║
+║  R O M D E C K                               ║
+║  a no-server retro console in your browser   ║
 ╚══════════════════════════════════════════════╝
 
 **drag a rom in · power on · play**
